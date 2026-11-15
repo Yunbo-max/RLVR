@@ -1,3 +1,11 @@
+## Dual OPSD execution gate (November 15, 2026)
+
+New **CPU-only dataset/identity integrity preflight**: `scripts/preflight_dual_verifier.py`. New **explicitly gated one-round real GPU smoke launcher**: `scripts/run_dual_verifier_smoke.sh`. The launcher is preflight-only unless `RUN_GPU_SMOKE=1`; it never silently launches a six-arm matrix. The matrix script additionally accepts `RUN_ARMS='dual solver_regenerated_verifier'` to run independent subsets.
+
+[Acceptance plan, actual commands, and stop rules](docs/research/2026-11-15-dual-opsd-execution-readiness.md).
+
+The new preflight module passed **7/7 local CPU unit tests**, plus Python compilation and shell syntax checks. The earlier 26 targeted dual-role tests were recorded in the previous code audit but were **not rerun in this local session**. Real RunBugRun cohort, bubblewrap, CUDA/BF16, official scorer semantics, and end-to-end training remain unverified.
+
 ## Research branch: Dual Recursive Verifier–Solver OPSD (November 14, 2026)
 
 The new [isolated branch](https://github.com/Yunbo-max/RLVR/tree/research/dual-recursive-verifier-opsd-20261114) implements a coding pilot in which a verifier-generating LLM samples executable Python verification programs, diagnoses mistakes against trusted train-side anchors, and learns via **token-level on-policy reverse-KL self-distillation**. A separately adapted Solver samples its own programs and distils from feedback supplied by gate-accepted verifiers. Both are recursively re-sampled and updated; fixed-oracle fallback is explicit.
